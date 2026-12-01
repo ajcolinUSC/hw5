@@ -4,25 +4,22 @@
 
 #include "seafloor_survey.h"
 
+#include <algorithm>
+
+SeafloorSurvey::SeafloorSurvey(int robotCount)
+    : debris(robotCount)
+{
+}
+
 void SeafloorSurvey::recordDebris(Location location)
 {
-  /* TOY APPROACH*/
-  debrisLocations.push_back(location);
+  debris[location.robot].push_back(location.segment);
 }
 
-int SeafloorSurvey::getSignalStrength(Location location) const
+int SeafloorSurvey::countDebris(int robot, int from, int to) const
 {
-  /* TOY APPROACH */
-  if (location.robot == 0)
-  {
-    return 10;
-  }
-  return 0;
+  const std::vector<int> &found = debris[robot];
+  auto low = std::upper_bound(found.begin(), found.end(), from);
+  auto high = std::upper_bound(found.begin(), found.end(), to);
+  return static_cast<int>(high - low);
 }
-
-/* EXAMPLE
-bool SeafloorSurvey::hasDebris() const
-{
-  return !debrisLocations.empty();
-}
-*/

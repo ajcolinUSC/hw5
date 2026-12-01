@@ -7,10 +7,10 @@
 
 #pragma once
 
+#include <vector>
+
 #include "mothership.h"
 #include "seafloor_survey.h"
-
-// #include "examples/robot_selector.h" // EXAMPLE
 
 class Search
 {
@@ -22,10 +22,20 @@ public:
 private:
   Mothership &mothership; // REQUIRED
 
-  SeafloorSurvey seafloorSurvey; // OPTIONAL
+  SeafloorSurvey seafloorSurvey;
 
-  // int robotsExplored = 0; // EXAMPLE
-  // RobotSelector robotSelector; // EXAMPLE
+  int robotCount;
+  std::vector<int> lastSafeSegment;
+  std::vector<int> investigatedUntil;
+  std::vector<int> active;
+  std::vector<char> isActive;
+  bool investigating = false;
+  SearchResult result{false, Location{}};
 
-  // bool isReachable(int robot) const; // EXAMPLE
+  void activate(int robot);
+  int position(int robot) const;
+  bool runLockstep();
+  bool advanceTo(int robot, int target);
+  bool isHot(int robot, int depth) const;
+  bool investigate(int robot, int depth);
 };
